@@ -13,6 +13,7 @@ import {
   Share2,
 } from 'lucide-react';
 import { Clip } from '@/lib/types';
+import { AudioSelectorTrimmer, SelectedAudioSettings } from './AudioSelectorTrimmer';
 
 interface InstagramPublishModalProps {
   clip: Clip;
@@ -52,6 +53,19 @@ export default function InstagramPublishModal({
 
   const [caption, setCaption] = useState(initialCaption);
   const [shareToFeed, setShareToFeed] = useState(true);
+
+  // Audio trimming and music mix state
+  const [audioSettings, setAudioSettings] = useState<SelectedAudioSettings>({
+    audioId: undefined,
+    audioTitle: undefined,
+    audioUrl: undefined,
+    totalDuration: 0,
+    startTime: 0,
+    selectionDuration: clip.duration || 30,
+    videoVolume: 100,
+    musicVolume: 35,
+    muteVideo: false,
+  });
 
   const [publishing, setPublishing] = useState(false);
   const [publishProgress, setPublishProgress] = useState(0);
@@ -153,6 +167,15 @@ export default function InstagramPublishModal({
         });
       }, 1200);
 
+      const hasAudioCustomization =
+        Boolean(audioSettings.audioId) ||
+        audioSettings.videoVolume !== 100 ||
+        audioSettings.muteVideo;
+
+      if (hasAudioCustomization) {
+        setPublishStep('Mixing selected audio sequence with video...');
+      }
+
       const res = await fetch('/api/instagram/publish', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -161,6 +184,7 @@ export default function InstagramPublishModal({
           jobId,
           caption,
           shareToFeed,
+          audioSettings: hasAudioCustomization ? audioSettings : undefined,
         }),
       });
 
@@ -391,6 +415,13 @@ export default function InstagramPublishModal({
                   placeholder="Write a catchy caption with hashtags for your reel..."
                 />
               </div>
+
+              {/* Instagram Audio Selector & Sequence Trimmer */}
+              <AudioSelectorTrimmer
+                clipDuration={clip.duration || 30}
+                value={audioSettings}
+                onChange={setAudioSettings}
+              />
 
               {/* Feed Grid toggle */}
               <label className="flex items-center gap-3 p-3 bg-white/[0.02] border border-white/[0.06] rounded-xl cursor-pointer hover:bg-white/[0.04] transition-colors">

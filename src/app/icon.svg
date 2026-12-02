@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="peakcut-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9020" />
+      <stop offset="50%" stop-color="#FF6B00" />
+      <stop offset="100%" stop-color="#E54600" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+  
+  <!-- Modern Rounded Icon Base -->
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#peakcut-grad)" />
+  
+  <!-- Scissors & Peak Slicing Silhouette -->
+  <g fill="#080A0F" filter="url(#shadow)">
+    <!-- Left Scissor Ring -->
+    <circle cx="9.5" cy="22" r="3.2" stroke="#080A0F" stroke-width="2.2" fill="none" />
+    <!-- Right Scissor Ring -->
+    <circle cx="22.5" cy="22" r="3.2" stroke="#080A0F" stroke-width="2.2" fill="none" />
+    <!-- Crossed Blades Cutting The Peak -->
+    <path d="M11.2 19.2 L22.8 7.8" stroke="#080A0F" stroke-width="2.4" stroke-linecap="round" />
+    <path d="M20.8 19.2 L9.2 7.8" stroke="#080A0F" stroke-width="2.4" stroke-linecap="round" />
+    <!-- Pivot Center Dot -->
+    <circle cx="16" cy="14.1" r="1.2" fill="#FFFFFF" />
+  </g>
+</svg>

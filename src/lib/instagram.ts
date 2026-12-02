@@ -278,6 +278,16 @@ export async function publishReelToInstagram(
 
   const containerData = await containerRes.json();
   if (!containerRes.ok || !containerData.id || !containerData.uri) {
+    if (
+      containerData.error?.error_subcode === 5258005 ||
+      containerData.error?.message?.includes('API access blocked')
+    ) {
+      throw new Error(
+        'Meta API access blocked (Error 5258005): Meta security temporarily flagged programmatic posting. Add @' +
+          tokens.igUsername +
+          ' under App Roles -> Instagram Testers in your Meta App, or re-authorize in Settings.'
+      );
+    }
     throw new Error(
       containerData.error?.message || 'Failed to initialize Instagram Reels container session'
     );

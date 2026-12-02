@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: 'PeakCut Studio · Vertical Shorts & Clip Engine',
   description:
     'Turn long streams and VODs into vertical shorts with heatmap peak detection, word-sync subtitles, and multi-format studio templates. 100% free and local.',
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
 };
 
 export default function RootLayout({
